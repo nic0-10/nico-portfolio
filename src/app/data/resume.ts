@@ -50,10 +50,10 @@ export const PROFILE = {
   source: 'https://github.com/nic0-10/nico-portfolio',
   /** Profile paragraph; the word in `link` becomes an underlined proof. */
   summary: {
-    before: 'I am a dedicated Front-End Developer specializing in',
+    before:
+      'I’m a Junior Software Engineer at the City Government of Baguio, where I help build WorkPASS and BuildPASS — the city’s online permit systems — focusing on the front end and on securing backend API endpoints. I specialize in',
     link: 'Angular',
-    after:
-      '. I am passionate about building responsive, intuitive user interfaces and delivering seamless user experiences through clean, maintainable code. With a strong foundation in Angular’s component-based architecture, reactive forms, and state management, I thrive on solving complex UI challenges and continuously learning the latest advancements in front-end technologies.',
+    after: ', and I care about responsive, intuitive interfaces built on clean, maintainable code.',
   },
 };
 
@@ -141,7 +141,7 @@ export const EXPERIENCE: Job[] = [
     role: 'Front-End Developer',
     company: 'Altatech Solutions Inc.',
     period: 'Oct 2023 – Jul 2024',
-    note: 'real tourists used this',
+    note: 'real tourists use this — still live today',
     bullets: [
       {
         text: 'Helped in the development of new features and maintenance of Baguio VISITA, a tourist registration and monitoring platform built with the Department of Tourism and the Tourism Promotions Board.',
