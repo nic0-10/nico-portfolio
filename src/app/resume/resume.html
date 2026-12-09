@@ -1,0 +1,132 @@
+<!-- Toolbar (hidden when printing) -->
+<nav class="toolbar" aria-label="Resume tools">
+  <span class="tb-name">{{ p.name }} <span class="tb-dim">· resume</span></span>
+  <span class="tb-progress" [attr.aria-label]="seen().size + ' of ' + total + ' proofs opened'">
+    <span class="tb-bar"><span [style.width.%]="(seen().size / total) * 100"></span></span>
+    {{ seen().size }}/{{ total }} proofs opened
+  </span>
+  <span class="tb-actions">
+    <button type="button" class="tb-btn" (click)="state.setAnnotated(!state.annotated())" [attr.aria-pressed]="state.annotated()">
+      {{ state.annotated() ? 'Hide my notes' : 'Show my notes' }}
+    </button>
+    <button type="button" class="tb-btn" (click)="print()">Save as PDF</button>
+    <a class="tb-btn tb-primary" [href]="'mailto:' + p.email">Email me</a>
+  </span>
+</nav>
+
+<article class="paper" [attr.aria-label]="'Resume of ' + p.name">
+  <!-- Header -->
+  <header class="head sec">
+    <img class="photo" [src]="p.photo" alt="Portrait of {{ p.name }}" width="132" height="132" />
+    <div class="head-text">
+      <h1>{{ p.name }}</h1>
+      <p class="title">{{ p.title }}</p>
+    </div>
+    <p class="note note-right note-header">{{ notes.header }}</p>
+  </header>
+
+  <!-- Contact bar -->
+  <section class="contact sec" aria-label="Contact">
+    <span class="c-item"><span class="c-ico" aria-hidden="true">◉</span>{{ p.location }}</span>
+    <button type="button" class="c-item c-btn" (click)="copyEmail()" title="Copy email">
+      <span class="c-ico" aria-hidden="true">✉</span>{{ copied() ? 'copied to clipboard ✓' : p.email }}
+    </button>
+    @if (p.links.github) {
+      <a class="c-item" [href]="p.links.github" target="_blank" rel="noopener"><span class="c-ico" aria-hidden="true">⌥</span>github.com/{{ p.links.github.split('/').pop() }}</a>
+    }
+    @if (p.links.linkedin) {
+      <a class="c-item" [href]="p.links.linkedin" target="_blank" rel="noopener"><span class="c-ico" aria-hidden="true">in</span>LinkedIn</a>
+    }
+    <p class="note note-left note-contact">{{ notes.contact }} →</p>
+  </section>
+
+  <!-- Profile -->
+  <section class="sec">
+    <h2><span>Profile Info</span></h2>
+    <p class="summary">
+      {{ p.summary.before }}
+      <button type="button" class="ref" [class.on]="state.isOpen('angular')" [attr.aria-expanded]="state.isOpen('angular')" aria-controls="fold-angular" (click)="toggle('angular')"><span class="ink">{{ p.summary.link }}</span></button>{{ p.summary.after }}
+    </p>
+    @if (state.isOpen('angular')) {
+      <app-fold id="angular" animate.enter="unfold" animate.leave="refold" />
+    }
+    <p class="note note-right note-profile">{{ notes.profile }}</p>
+  </section>
+
+  <!-- Experience -->
+  <section class="sec">
+    <h2><span>Work Experience</span></h2>
+    @for (job of jobs; track job.company) {
+      <div class="job">
+        <div class="job-head">
+          <div>
+            <h3>{{ job.role }}</h3>
+            <p class="company">{{ job.company }}</p>
+          </div>
+          <p class="period">{{ job.period }}</p>
+        </div>
+        <ul class="bullets">
+          @for (b of job.bullets; track $index) {
+            <li>
+              @if (b.proof; as id) {
+                <button type="button" class="ref ref-block" [class.on]="state.isOpen(id)" [attr.aria-expanded]="state.isOpen(id)" [attr.aria-controls]="'fold-' + id" (click)="toggle(id)"><span class="ink">{{ b.text }}</span></button>
+                @if (state.isOpen(id)) {
+                  <app-fold [id]="id" animate.enter="unfold" animate.leave="refold" />
+                }
+              } @else {
+                {{ b.text }}
+              }
+            </li>
+          }
+        </ul>
+        <p class="note note-right">{{ job.note }}</p>
+      </div>
+    }
+  </section>
+
+  <!-- Skills -->
+  <section class="sec">
+    <h2><span>Skills</span></h2>
+    @for (g of skills; track g.name; let gi = $index) {
+      <div class="skill-group">
+        <h3 class="sg-name">{{ g.name }}</h3>
+        <ul class="sg-items">
+          @for (s of g.items; track s.text) {
+            <li>
+              @if (s.proof; as id) {
+                <button type="button" class="ref" [class.on]="state.isOpen(id)" [attr.aria-expanded]="state.isOpen(id)" [attr.aria-controls]="'fold-' + id" (click)="toggle(id)"><span class="ink">{{ s.text }}</span></button>
+              } @else {
+                <span>{{ s.text }}</span>
+              }
+            </li>
+          }
+        </ul>
+        @for (id of groupFolds[gi](); track id) {
+          <app-fold [id]="id" animate.enter="unfold" animate.leave="refold" />
+        }
+      </div>
+    }
+    <p class="note note-left note-skills">{{ notes.skills }}</p>
+  </section>
+
+  <!-- Education -->
+  <section class="sec">
+    <h2><span>Education</span></h2>
+    <div class="job-head">
+      <div>
+        <h3>{{ edu.school }}</h3>
+        <p class="company">{{ edu.degree }}</p>
+      </div>
+      <p class="period">{{ edu.years }}</p>
+    </div>
+    <p class="note note-right">{{ notes.education }}</p>
+  </section>
+
+  <footer class="ps sec">
+    <p>
+      <span class="ps-hand">{{ notes.ps }}</span>
+      Built by {{ firstName }} with Angular — signals, &#64;defer, standalone components.
+      <a [href]="p.source" target="_blank" rel="noopener">Read the source ↗</a>
+    </p>
+  </footer>
+</article>

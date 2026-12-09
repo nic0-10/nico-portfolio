@@ -1,292 +1,176 @@
-/* ───── Mission Control · global theme ───── */
+/* ───── The Annotated Resume · global theme ───── */
 :root {
-  --void: #03040a;
-  --hull: rgba(10, 16, 30, 0.72);
-  --hull-solid: #0a1020;
-  --line: rgba(94, 242, 255, 0.18);
-  --line-strong: rgba(94, 242, 255, 0.45);
-  --signal: #5ef2ff;
-  --amber: #ffb547;
-  --angular: #ff3d5a;
-  --ok: #57f287;
-  --ink: #d7e6ff;
-  --dim: #7d8fb3;
-  --font-display: 'Orbitron', system-ui, sans-serif;
-  --font-sans: 'Space Grotesk', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  color-scheme: dark;
+  --desk: #e7e1d5;
+  --paper: #fdfcf8;
+  --navy: #34405a;
+  --text: #2a2f3a;
+  --muted: #6b7180;
+  --ink: #2346a8;
+  --marker: #ffe58a;
+  --fold: #f5f1e8;
+  --display: 'Josefin Sans', system-ui, sans-serif;
+  --body: 'Lato', system-ui, sans-serif;
+  --hand: 'Caveat', 'Segoe Print', cursive;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  color-scheme: light;
 }
 
-html,
+html {
+  background: var(--desk);
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.55), transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(120, 95, 60, 0.12), transparent 45%);
+  background-attachment: fixed;
+}
+
 body {
-  height: 100%;
   margin: 0;
-  background: var(--void);
-  color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: var(--body);
+  color: var(--text);
   -webkit-font-smoothing: antialiased;
-  overflow: hidden;
 }
 
-::selection {
-  background: rgba(94, 242, 255, 0.3);
-}
+::selection { background: var(--marker); }
 
 :focus-visible {
-  outline: 1px solid var(--signal);
-  outline-offset: 3px;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
-a {
-  color: var(--signal);
-}
-
-/* ───── HUD primitives ───── */
-.hud-label {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
-
-.hud-glass {
-  background: var(--hull);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-}
-
-.corner-frame {
+/* ───── A proof: the paper flap that unfolds under a line ───── */
+app-fold {
+  display: block;
   position: relative;
-  --c: var(--signal);
-  background:
-    linear-gradient(var(--c), var(--c)) top left / 12px 1px,
-    linear-gradient(var(--c), var(--c)) top left / 1px 12px,
-    linear-gradient(var(--c), var(--c)) top right / 12px 1px,
-    linear-gradient(var(--c), var(--c)) top right / 1px 12px,
-    linear-gradient(var(--c), var(--c)) bottom left / 12px 1px,
-    linear-gradient(var(--c), var(--c)) bottom left / 1px 12px,
-    linear-gradient(var(--c), var(--c)) bottom right / 12px 1px,
-    linear-gradient(var(--c), var(--c)) bottom right / 1px 12px;
-  background-repeat: no-repeat;
+  margin: 14px 0 18px;
+  background: var(--fold);
+  border: 1px solid #e3ddcf;
+  border-radius: 2px;
+  transform-origin: top center;
+  box-shadow:
+    inset 0 12px 14px -12px rgba(70, 50, 20, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.22rem 0.6rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--ink);
-  background: rgba(94, 242, 255, 0.05);
-  white-space: nowrap;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1rem;
-  border: 1px solid var(--line-strong);
-  background: rgba(94, 242, 255, 0.08);
-  color: var(--signal);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background 0.2s,
-    box-shadow 0.2s,
-    transform 0.2s;
-  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-
-  &:hover {
-    background: rgba(94, 242, 255, 0.18);
-    box-shadow: 0 0 24px rgba(94, 242, 255, 0.25);
-  }
-  &:active {
-    transform: translateY(1px);
-  }
-  &.btn-ghost {
-    border-color: var(--line);
-    color: var(--ink);
-    background: transparent;
-  }
-  &:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ok);
-  box-shadow: 0 0 10px var(--ok);
-  animation: blink 1.6s ease-in-out infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0.25;
-  }
-}
-
-/* ───── Planet tags projected from the 3D scene ───── */
-.label-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.planet-tag {
+/* the crease */
+app-fold::before {
+  content: '';
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(70, 50, 20, 0.25), transparent);
+}
+
+.fold-head {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 4px 8px 4px 10px;
-  border: 0;
-  border-left: 1px solid var(--signal);
-  background: linear-gradient(90deg, rgba(94, 242, 255, 0.14), transparent);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  text-align: left;
-  pointer-events: auto;
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    opacity 0.3s,
-    background 0.2s;
-  will-change: transform;
-
-  .tag-code {
-    font-size: 0.6rem;
-    letter-spacing: 0.2em;
-    color: var(--signal);
-  }
-  .tag-name {
-    font-family: var(--font-display);
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  &:hover,
-  &.is-hovered {
-    background: linear-gradient(90deg, rgba(94, 242, 255, 0.32), transparent);
-  }
-  &.is-hidden {
-    opacity: 0;
-    pointer-events: none;
-  }
-  &.is-active {
-    opacity: 0;
-    pointer-events: none;
-  }
-}
-
-/* ───── Planet panels ───── */
-.panel-section + .panel-section {
-  margin-top: 1.75rem;
-}
-
-.panel-h {
-  font-family: var(--font-mono);
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px dashed #d9d2c2;
+  font-family: var(--mono);
   font-size: 0.7rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--signal);
-  margin: 0 0 0.75rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-
-  &::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, var(--line-strong), transparent);
-  }
 }
+.fold-kicker { text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink); }
+.fold-title { color: var(--navy); font-weight: 600; }
+.fold-close {
+  margin-left: auto;
+  font: inherit;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.fold-close:hover { color: var(--ink); }
+.fold-body { padding: 16px; }
+.fold-loading { margin: 0; color: var(--muted); font-family: var(--mono); font-size: 0.75rem; }
 
-.log-list {
-  list-style: none;
-  padding: 0;
+/* Shared bits used inside proofs */
+.proof-lead { margin: 0 0 12px; }
+.proof-meta {
+  margin: 12px 0 0;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+.proof-code {
   margin: 0;
-  display: grid;
-  gap: 0.6rem;
-
-  li {
-    position: relative;
-    padding-left: 1.3rem;
-    line-height: 1.55;
-    color: var(--ink);
-
-    &::before {
-      content: '▹';
-      position: absolute;
-      left: 0;
-      color: var(--signal);
-    }
-  }
+  padding: 12px 14px;
+  background: #1f2433;
+  color: #e6e9f2;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  border-radius: 4px;
+  overflow-x: auto;
+  white-space: pre;
 }
-
-.card {
-  border: 1px solid var(--line);
-  background: rgba(94, 242, 255, 0.03);
-  padding: 1rem 1.1rem;
+.proof-code .k { color: #8fb4ff; }
+.proof-code .s { color: #a6e3a1; }
+.proof-code .c { color: #7f8799; }
+.proof-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid #d6cfbf;
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
 }
-
-.field {
-  display: grid;
-  gap: 0.35rem;
-
-  input,
-  textarea,
-  select {
-    width: 100%;
-    box-sizing: border-box;
-    background: rgba(3, 4, 10, 0.6);
-    border: 1px solid var(--line);
-    color: var(--ink);
-    font: inherit;
-    padding: 0.65rem 0.8rem;
-    outline: none;
-    transition: border-color 0.2s;
-
-    &:focus {
-      border-color: var(--signal);
-    }
-  }
-  .err {
-    color: var(--amber);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-  }
+.proof-input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(35, 70, 168, 0.12); }
+.proof-label { display: block; margin-bottom: 4px; font-size: 0.78rem; color: var(--muted); }
+.proof-err { color: #b4232a; font-size: 0.76rem; }
+.proof-chip {
+  display: inline-block;
+  padding: 2px 9px;
+  border: 1px solid #d6cfbf;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.75rem;
+  cursor: pointer;
 }
+.proof-chip.on { border-color: var(--ink); color: var(--ink); background: rgba(35, 70, 168, 0.07); }
+.proof-btn {
+  padding: 7px 12px;
+  border: 1px solid var(--navy);
+  border-radius: 4px;
+  background: var(--navy);
+  color: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.proof-btn.ghost { background: transparent; color: var(--navy); }
+.proof-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 
-/* Scrollbars */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(94, 242, 255, 0.3) transparent;
+/* Angular `animate.enter` / `animate.leave` classes */
+.unfold { animation: unfold 0.55s cubic-bezier(0.2, 0.85, 0.25, 1) both; }
+.refold { animation: unfold 0.28s cubic-bezier(0.5, 0, 0.75, 0) reverse both; }
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-82deg);
+    max-height: 0;
+  }
+  60% { opacity: 1; }
+  to {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0);
+    max-height: 1400px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body { background: #fff !important; }
 }
