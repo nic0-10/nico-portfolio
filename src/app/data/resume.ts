@@ -120,7 +120,7 @@ export const EXPERIENCE: Job[] = [
   {
     role: 'Junior Software Engineer',
     company: 'City Government of Baguio',
-    period: 'July 2024 – Present',
+    period: 'Jul 2024 – Present',
     note: 'where I am now — city systems real people use every day',
     bullets: [
       {
@@ -140,7 +140,7 @@ export const EXPERIENCE: Job[] = [
   {
     role: 'Front-End Developer',
     company: 'Altatech Solutions Inc.',
-    period: 'Oct 2023 – July 2024',
+    period: 'Oct 2023 – Jul 2024',
     note: 'real tourists used this',
     bullets: [
       {
@@ -152,7 +152,7 @@ export const EXPERIENCE: Job[] = [
   {
     role: 'IT Staff / Systems Developer',
     company: 'GoodTaste-Otek',
-    period: 'April 2023 – Sept 2023',
+    period: 'Apr 2023 – Sep 2023',
     note: 'first dev job',
     bullets: [
       { text: 'Built and supported an internal web system for the company in PHP.' },
@@ -191,7 +191,6 @@ export const PROJECTS: Project[] = [
       'One-stop online work permit application for Baguio City. Applicants file once and the Mayor’s Office, PESO, City Health and the City Police process it in parallel; the permit comes back as a digital pass with a QR code.',
     stack: ['Front-end', 'Backend endpoint security', 'Government system'],
     proof: 'workpass',
-    live: 'https://workpass.baguio.gov.ph',
   },
   {
     name: 'BuildPASS',

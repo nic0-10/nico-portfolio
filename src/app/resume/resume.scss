@@ -188,6 +188,11 @@ h1 {
 .c-btn { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .c-item:hover { color: var(--ink); }
 .c-ico { font-size: 0.8rem; color: var(--navy); }
+/* Comfortable tap targets on touch screens */
+@media (pointer: coarse) {
+  .c-item { min-height: 40px; }
+  :host ::ng-deep .fold-close { min-height: 40px; min-width: 56px; padding: 0 8px; margin-right: -8px; }
+}
 
 /* Section headings — the line style from my printed resume */
 h2 {
@@ -563,9 +568,27 @@ h1[tabindex]:focus { outline: none; }
   .pr-links,
   app-page-corner,
   app-fold { display: none !important; }
-  /* Both sheets print, one after the other, as a normal two-page resume. */
+  /* Both sheets print in normal flow: the resume, then Projects right after Education. */
   .sheets { display: block; max-width: none; filter: none; animation: none; }
-  .paper { padding: 0; clip-path: none; transform: none !important; filter: none !important; animation: none !important; }
-  .page-2 { break-before: page; }
+  .paper,
+  .paper.behind {
+    position: static !important;
+    inset: auto;
+    overflow: visible;
+    padding: 0;
+    background: none;
+    clip-path: none;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+  .p2-head { display: none; }
+  .project { break-inside: avoid; }
+  /* Work projects are already under Experience; on paper only list the others, keeping it to two pages. */
+  .project.from-job { display: none; }
+  .project + .project { padding-top: 0; border-top: 0; }
   .ink { text-decoration: none; background: none !important; }
+  .print-only { display: inline !important; }
+  .screen-only { display: none !important; }
 }
+.print-only { display: none; }

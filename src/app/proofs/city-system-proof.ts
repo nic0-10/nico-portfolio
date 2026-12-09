@@ -14,7 +14,8 @@ const INFO: Record<System, Info> = {
   workpass: {
     name: 'WorkPASS',
     what: 'Baguio City’s online work permit application. Applicants file once; the offices involved review it in parallel; the permit comes back as a digital pass with a QR code to hand to the employer.',
-    url: 'https://workpass.baguio.gov.ph',
+    // The address from the 2025 launch news now shows the city's "Page Not Found"; add the current one when known.
+    url: '',
     offices: ['City Mayor’s Office', 'Public Employment Service Office', 'City Health Services Office', 'Baguio City Police Office'],
     flow: ['Apply online', 'Offices review in parallel', 'Digital permit + QR'],
   },
@@ -62,8 +63,10 @@ const INFO: Record<System, Info> = {
       </div>
     </div>
     <p class="proof-meta">
-      It’s live: <a [href]="info().url" target="_blank" rel="noopener">{{ info().url.replace('https://', '') }} ↗</a> ·
-      the code belongs to the client, so I can’t show it here — happy to walk through it in an interview.
+      @if (info().url; as url) {
+        It’s live: <a [href]="url" target="_blank" rel="noopener">{{ url.replace('https://', '') }} ↗</a>.
+      }
+      The code belongs to the city, so I can’t show it here — happy to walk through it in an interview.
     </p>
   `,
   styles: `

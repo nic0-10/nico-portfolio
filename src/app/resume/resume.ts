@@ -24,6 +24,9 @@ export class Resume {
   protected readonly jobs = EXPERIENCE;
   protected readonly projects = PROJECTS;
   protected readonly notes = NOTES;
+  /** Printed versions of the links, since "LinkedIn" alone means nothing on paper. */
+  protected readonly siteUrl = 'https://nico-portfolio-iota.vercel.app';
+  protected readonly linkedinLabel = PROFILE.links.linkedin.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
   protected readonly total = Object.keys(PROOF_TITLES).length;
   protected readonly seen = signal<ReadonlySet<ProofId>>(new Set(this.state.open()));
   protected readonly copied = signal(false);

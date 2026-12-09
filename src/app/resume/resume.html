@@ -25,7 +25,7 @@
   </span>
 </nav>
 
-<div class="sheets" [class.turned]="turned()">
+<main class="sheets" [class.turned]="turned()">
 <article
   class="paper page-1"
   [class.front]="page() === 1"
@@ -62,8 +62,9 @@
       <a class="c-item" [href]="p.links.github" target="_blank" rel="noopener"><span class="c-ico" aria-hidden="true">⌥</span>github.com/{{ p.links.github.split('/').pop() }}</a>
     }
     @if (p.links.linkedin) {
-      <a class="c-item" [href]="p.links.linkedin" target="_blank" rel="noopener"><span class="c-ico" aria-hidden="true">in</span>LinkedIn</a>
+      <a class="c-item" [href]="p.links.linkedin" target="_blank" rel="noopener"><span class="c-ico" aria-hidden="true">in</span><span class="screen-only">LinkedIn</span><span class="print-only">{{ linkedinLabel }}</span></a>
     }
+    <a class="c-item print-only" [href]="siteUrl"><span class="c-ico" aria-hidden="true">↗</span>Interactive version: {{ siteUrl.replace('https://', '') }}</a>
     <p class="note note-left note-contact" appReveal>{{ notes.contact }} →</p>
   </section>
 
@@ -186,7 +187,7 @@
     <h2 id="page-2-title" tabindex="-1"><span>Projects</span></h2>
     <div class="projects">
       @for (pr of projects; track pr.name) {
-        <article class="project">
+        <article class="project" [class.from-job]="!!pr.proof">
           <div class="job-head">
             <div>
               <h3>{{ pr.name }}</h3>
@@ -221,4 +222,4 @@
 
   <app-page-corner [label]="'← ' + notes.page2Back" (turn)="turnTo(1)" />
 </article>
-</div>
+</main>
