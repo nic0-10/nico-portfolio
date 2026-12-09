@@ -40,12 +40,12 @@ export const PROOF_TITLES: Record<ProofId, string> = {
 export const PROFILE = {
   name: 'Nico Remiendo',
   title: 'Junior Software Engineer',
-  photo: '/nico.png',
+  photo: '/nico.jpg',
   location: 'Baguio City, Philippines',
   email: 'nicoremiendo01@gmail.com',
   links: {
     github: 'https://github.com/nic0-10',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/nico-remiendo-0a4212368/',
   },
   source: 'https://github.com/nic0-10/nico-portfolio',
   /** Profile paragraph; the word in `link` becomes an underlined proof. */
