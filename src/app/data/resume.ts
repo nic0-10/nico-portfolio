@@ -16,8 +16,9 @@ export type ProofId =
   | 'lazy-loading'
   | 'typescript'
   | 'responsive'
-  | 'hris'
-  | 'queries'
+  | 'endpoint-security'
+  | 'workpass'
+  | 'buildpass'
   | 'visita';
 
 export const PROOF_TITLES: Record<ProofId, string> = {
@@ -30,8 +31,9 @@ export const PROOF_TITLES: Record<ProofId, string> = {
   'lazy-loading': 'Lazy Loading',
   typescript: 'TypeScript',
   responsive: 'Responsive Web Design',
-  hris: 'Human Resource Information System',
-  queries: 'Database query optimization',
+  'endpoint-security': 'Backend endpoint security',
+  workpass: 'WorkPASS',
+  buildpass: 'BuildPASS',
   visita: 'Baguio VISITA',
 };
 
@@ -90,6 +92,7 @@ export const SKILLS: SkillGroup[] = [
       { text: 'HTML5, CSS3, JavaScript (ES6+)' },
       { text: 'TypeScript', proof: 'typescript' },
       { text: 'RESTful APIs' },
+      { text: 'API endpoint security' },
     ],
   },
   {
@@ -118,10 +121,22 @@ export const EXPERIENCE: Job[] = [
     role: 'Front-End Developer',
     company: 'Altatech Solutions Inc.',
     period: 'Oct 2023 – July 2024',
-    note: 'the one I’m proudest of — real tourists used this',
+    note: 'city systems real people use every day — workers, builders and tourists',
     bullets: [
       {
-        text: 'Helped in the development of new features and maintenance of Baguio VISITA, a web platform registration and monitoring system in collaboration with the Department of Tourism and the Tourism Promotions Board. This system streamlined tourist processes in the city.',
+        text: 'Team developer on WorkPASS, Baguio City’s online work permit system that connects the Mayor’s Office, PESO, City Health and the City Police for one-stop applications.',
+        proof: 'workpass',
+      },
+      {
+        text: 'Team developer on BuildPASS, the city’s online building permit system with real-time application tracking and evaluator–applicant messaging.',
+        proof: 'buildpass',
+      },
+      {
+        text: 'Focused on the front end and on securing backend API endpoints, working closely with the rest of the development team.',
+        proof: 'endpoint-security',
+      },
+      {
+        text: 'Helped in the development of new features and maintenance of Baguio VISITA, a tourist registration and monitoring platform built with the Department of Tourism and the Tourism Promotions Board.',
         proof: 'visita',
       },
     ],
@@ -130,12 +145,10 @@ export const EXPERIENCE: Job[] = [
     role: 'IT Staff / Systems Developer',
     company: 'GoodTaste-Otek',
     period: 'April 2023 – Sept 2023',
-    note: 'first dev job. real users, real HR people, real deadlines',
+    note: 'first dev job',
     bullets: [
-      { text: 'Development of a Human Resource Information System for the company using PHP.', proof: 'hris' },
-      { text: 'Optimized database queries for improved system performance and faster data retrieval.', proof: 'queries' },
-      { text: 'Conducted system testing and debugging to ensure smooth deployment and minimize errors in production.' },
-      { text: 'Provided documentation and training to HR staff on system usage and best practices.' },
+      { text: 'Built and supported an internal web system for the company in PHP.' },
+      { text: 'Testing, debugging, documentation and user training.' },
     ],
   },
 ];
@@ -147,7 +160,7 @@ export const EXPERIENCE: Job[] = [
  * `for` greets the company by name; `focus` pre-highlights those lines (any ProofId).
  * Without `focus`, these defaults are highlighted:
  */
-export const DEFAULT_FOCUS: ProofId[] = ['angular', 'reactive-forms', 'rxjs', 'visita'];
+export const DEFAULT_FOCUS: ProofId[] = ['angular', 'workpass', 'buildpass', 'endpoint-security'];
 
 export interface Project {
   name: string;
@@ -162,6 +175,26 @@ export interface Project {
 }
 
 export const PROJECTS: Project[] = [
+  {
+    name: 'WorkPASS',
+    kind: 'Baguio City · online work permits',
+    years: 'Team project',
+    summary:
+      'One-stop online work permit application for Baguio City. Applicants file once and the Mayor’s Office, PESO, City Health and the City Police process it in parallel; the permit comes back as a digital pass with a QR code.',
+    stack: ['Front-end', 'Backend endpoint security', 'Government system'],
+    proof: 'workpass',
+    live: 'https://workpass.baguio.gov.ph',
+  },
+  {
+    name: 'BuildPASS',
+    kind: 'Baguio City · online building permits',
+    years: 'Team project',
+    summary:
+      'Online building permit application for Baguio City: one place to submit requirements to every office involved, with real-time tracking and messaging between evaluators and applicants.',
+    stack: ['Front-end', 'Backend endpoint security', 'Government system'],
+    proof: 'buildpass',
+    live: 'https://buildpass.baguio.gov.ph',
+  },
   {
     name: 'The Annotated Resume',
     kind: 'Personal project',
@@ -180,15 +213,6 @@ export const PROJECTS: Project[] = [
       'Web platform for tourist registration and monitoring in Baguio City, built with the Department of Tourism and the Tourism Promotions Board. I built new features and maintained it.',
     stack: ['Front-end', 'Government partners', 'Feature development', 'Maintenance'],
     proof: 'visita',
-  },
-  {
-    name: 'Human Resource Information System',
-    kind: 'GoodTaste-Otek',
-    years: '2023',
-    summary:
-      'In-house HR system for the company: built it in PHP, optimized its database queries, tested it for production, and trained the HR staff who used it.',
-    stack: ['PHP', 'SQL', 'Testing', 'Documentation', 'Training'],
-    proof: 'hris',
   },
 ];
 

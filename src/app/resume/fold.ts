@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, comput
 import { PROOF_TITLES, ProofId } from '../data/resume';
 import { AngularProof } from '../proofs/angular-proof';
 import { CliProof } from '../proofs/cli-proof';
-import { HrisProof } from '../proofs/hris-proof';
+import { CitySystemProof } from '../proofs/city-system-proof';
+import { EndpointSecurityProof } from '../proofs/endpoint-security-proof';
 import { LazyProof } from '../proofs/lazy-proof';
-import { QueriesProof } from '../proofs/queries-proof';
 import { ReactiveFormsProof } from '../proofs/reactive-forms-proof';
 import { ResponsiveProof } from '../proofs/responsive-proof';
 import { RouterProof } from '../proofs/router-proof';
@@ -30,8 +30,8 @@ import { FoldState } from './fold-state';
     LazyProof,
     TypescriptProof,
     ResponsiveProof,
-    HrisProof,
-    QueriesProof,
+    CitySystemProof,
+    EndpointSecurityProof,
     VisitaProof,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -53,8 +53,9 @@ import { FoldState } from './fold-state';
         @case ('lazy-loading') { @defer { <app-lazy-proof /> } @placeholder { <p class="fold-loading">unfolding…</p> } }
         @case ('typescript') { @defer { <app-typescript-proof /> } @placeholder { <p class="fold-loading">unfolding…</p> } }
         @case ('responsive') { @defer { <app-responsive-proof /> } @placeholder { <p class="fold-loading">unfolding…</p> } }
-        @case ('hris') { @defer { <app-hris-proof /> } @placeholder { <p class="fold-loading">unfolding…</p> } }
-        @case ('queries') { @defer { <app-queries-proof /> } @placeholder { <p class="fold-loading">unfolding…</p> } }
+        @case ('workpass') { @defer { <app-city-system-proof system="workpass" /> } @placeholder { <p class="fold-loading">unfolding…</p> } }
+        @case ('buildpass') { @defer { <app-city-system-proof system="buildpass" /> } @placeholder { <p class="fold-loading">unfolding…</p> } }
+        @case ('endpoint-security') { @defer { <app-endpoint-security-proof /> } @placeholder { <p class="fold-loading">unfolding…</p> } }
         @case ('visita') { @defer { <app-visita-proof /> } @placeholder { <p class="fold-loading">unfolding…</p> } }
       }
     </div>
