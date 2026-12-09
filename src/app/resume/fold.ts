@@ -68,10 +68,17 @@ export class Fold {
   constructor() {
     const el = inject(ElementRef<HTMLElement>);
     afterNextRender(() => {
+      const node = el.nativeElement as HTMLElement;
       if (this.state.fromLink() === this.id()) {
-        el.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        node.scrollIntoView({ behavior: 'smooth', block: 'center' });
         this.state.fromLink.set(null);
+        return;
       }
+      // Bring a freshly opened fold into view if it unfolded below the screen (common on phones).
+      setTimeout(() => {
+        const r = node.getBoundingClientRect();
+        if (r.top > window.innerHeight * 0.7) node.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 350);
     });
   }
 }

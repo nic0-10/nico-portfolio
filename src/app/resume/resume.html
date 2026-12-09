@@ -1,20 +1,34 @@
-<!-- Toolbar (hidden when printing) -->
+<!-- Toolbar: top bar on desktop, thumb-reach bottom bar on phones (hidden when printing) -->
 <nav class="toolbar" aria-label="Resume tools">
   <span class="tb-name">{{ p.name }} <span class="tb-dim">· resume</span></span>
   <span class="tb-progress" [attr.aria-label]="seen().size + ' of ' + total + ' proofs opened'">
     <span class="tb-bar"><span [style.width.%]="(seen().size / total) * 100"></span></span>
-    {{ seen().size }}/{{ total }} proofs opened
+    <span class="tb-count">{{ seen().size }}/{{ total }} <span class="long">proofs opened</span></span>
   </span>
   <span class="tb-actions">
     <button type="button" class="tb-btn" (click)="state.setAnnotated(!state.annotated())" [attr.aria-pressed]="state.annotated()">
-      {{ state.annotated() ? 'Hide my notes' : 'Show my notes' }}
+      <span class="ico" aria-hidden="true">✎</span>
+      <span class="long">{{ state.annotated() ? 'Hide my notes' : 'Show my notes' }}</span>
+      <span class="short">{{ state.annotated() ? 'Notes on' : 'Notes off' }}</span>
     </button>
-    <button type="button" class="tb-btn" (click)="print()">Save as PDF</button>
-    <a class="tb-btn tb-primary" [href]="'mailto:' + p.email">Email me</a>
+    <button type="button" class="tb-btn" (click)="print()">
+      <span class="ico" aria-hidden="true">⤓</span><span class="long">Save as PDF</span><span class="short">PDF</span>
+    </button>
+    <a class="tb-btn tb-primary" [href]="'mailto:' + p.email">
+      <span class="ico" aria-hidden="true">✉</span><span class="long">Email me</span><span class="short">Email</span>
+    </a>
   </span>
 </nav>
 
 <article class="paper" [attr.aria-label]="'Resume of ' + p.name">
+  @if (complete()) {
+    <div class="stamp" role="status" animate.enter="stamp-in">
+      <span>All claims</span>
+      <strong>Verified</strong>
+      <span>{{ total }} / {{ total }}</span>
+    </div>
+  }
+
   <!-- Header -->
   <header class="head sec">
     <img class="photo" [src]="p.photo" alt="Portrait of {{ p.name }}" width="132" height="132" />
@@ -22,7 +36,7 @@
       <h1>{{ p.name }}</h1>
       <p class="title">{{ p.title }}</p>
     </div>
-    <p class="note note-right note-header">{{ notes.header }}</p>
+    <p class="note note-right note-header" appReveal>{{ notes.header }}</p>
   </header>
 
   <!-- Contact bar -->
@@ -37,7 +51,7 @@
     @if (p.links.linkedin) {
       <a class="c-item" [href]="p.links.linkedin" target="_blank" rel="noopener"><span class="c-ico" aria-hidden="true">in</span>LinkedIn</a>
     }
-    <p class="note note-left note-contact">{{ notes.contact }} →</p>
+    <p class="note note-left note-contact" appReveal>{{ notes.contact }} →</p>
   </section>
 
   <!-- Profile -->
@@ -45,12 +59,12 @@
     <h2><span>Profile Info</span></h2>
     <p class="summary">
       {{ p.summary.before }}
-      <button type="button" class="ref" [class.on]="state.isOpen('angular')" [attr.aria-expanded]="state.isOpen('angular')" aria-controls="fold-angular" (click)="toggle('angular')"><span class="ink">{{ p.summary.link }}</span></button>{{ p.summary.after }}
+      <button type="button" class="ref" [class.on]="state.isOpen('angular')" [class.hint]="seen().size === 0" [attr.aria-expanded]="state.isOpen('angular')" aria-controls="fold-angular" (click)="toggle('angular')"><span class="ink">{{ p.summary.link }}</span></button>{{ p.summary.after }}
     </p>
     @if (state.isOpen('angular')) {
       <app-fold id="angular" animate.enter="unfold" animate.leave="refold" />
     }
-    <p class="note note-right note-profile">{{ notes.profile }}</p>
+    <p class="note note-right note-profile" appReveal>{{ notes.profile }}</p>
   </section>
 
   <!-- Experience -->
@@ -79,7 +93,7 @@
             </li>
           }
         </ul>
-        <p class="note note-right">{{ job.note }}</p>
+        <p class="note note-right" appReveal>{{ job.note }}</p>
       </div>
     }
   </section>
@@ -92,11 +106,11 @@
         <h3 class="sg-name">{{ g.name }}</h3>
         <ul class="sg-items">
           @for (s of g.items; track s.text) {
-            <li>
+            <li [class.has-proof]="!!s.proof">
               @if (s.proof; as id) {
                 <button type="button" class="ref" [class.on]="state.isOpen(id)" [attr.aria-expanded]="state.isOpen(id)" [attr.aria-controls]="'fold-' + id" (click)="toggle(id)"><span class="ink">{{ s.text }}</span></button>
               } @else {
-                <span>{{ s.text }}</span>
+                <span class="plain">{{ s.text }}</span>
               }
             </li>
           }
@@ -106,7 +120,7 @@
         }
       </div>
     }
-    <p class="note note-left note-skills">{{ notes.skills }}</p>
+    <p class="note note-left note-skills" appReveal>{{ notes.skills }}</p>
   </section>
 
   <!-- Education -->
@@ -119,8 +133,15 @@
       </div>
       <p class="period">{{ edu.years }}</p>
     </div>
-    <p class="note note-right">{{ notes.education }}</p>
+    <p class="note note-right" appReveal>{{ notes.education }}</p>
   </section>
+
+  @if (complete()) {
+    <p class="note finale seen" animate.enter="unfold">
+      you opened every single one. that’s the kind of thoroughness I like —
+      <a [href]="'mailto:' + p.email">let’s talk?</a>
+    </p>
+  }
 
   <footer class="ps sec">
     <p>

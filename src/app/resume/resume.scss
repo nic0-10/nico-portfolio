@@ -41,6 +41,8 @@
 .tb-btn:hover { background: #fff; border-color: rgba(52, 64, 90, 0.4); }
 .tb-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
 .tb-primary:hover { background: #222b3d; }
+.tb-btn .ico { margin-right: 6px; }
+.short { display: none; }
 
 /* ───────── Paper ───────── */
 .paper {
@@ -169,22 +171,33 @@ h3 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--text); }
   cursor: pointer;
 }
 .ref-block { display: inline; }
+/* Highlighter: a marker stroke that sweeps left → right (and line by line on wrapped text). */
 .ink {
   padding: 0 1px;
-  background-image: linear-gradient(transparent 62%, transparent 62%);
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 88% / 0% 45%;
   text-decoration: underline dotted var(--ink);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  transition: background 0.25s ease;
+  transition: background-size 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
-.ref:hover .ink { background-image: linear-gradient(transparent 55%, var(--marker) 55%); }
+@media (hover: hover) {
+  .ref:hover .ink { background-size: 100% 45%; }
+}
 .ref:focus-visible { outline: none; }
 .ref:focus-visible .ink { outline: 2px solid var(--ink); outline-offset: 2px; }
 .ref.on .ink {
-  background-image: linear-gradient(transparent 40%, var(--marker) 40%);
+  background-size: 100% 70%;
   text-decoration-style: solid;
+}
+.ref:active .ink { background-size: 100% 70%; }
+
+/* First-visit hint: the first underline breathes until anything is opened. */
+.ref.hint:not(.on) .ink { animation: nudge 2.4s ease-in-out 2.2s infinite; }
+@keyframes nudge {
+  0%, 60%, 100% { background-size: 0% 45%; }
+  25%, 40% { background-size: 100% 45%; }
 }
 
 /* ───────── Margin notes (my handwriting) ───────── */
@@ -195,8 +208,53 @@ h3 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--text); }
   line-height: 1.15;
   color: var(--ink);
   pointer-events: none;
-  animation: write 0.8s ease both;
-  animation-delay: 0.9s;
+  opacity: 0;
+}
+/* Notes are "written" when they scroll into view (Reveal directive adds .seen). */
+.note.seen { animation: write 0.9s ease 0.15s both; }
+
+.finale {
+  position: relative !important;
+  inset: auto !important;
+  width: auto !important;
+  transform: rotate(-1deg) !important;
+  margin: 36px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-size: 1.6rem !important;
+  text-align: center !important;
+  pointer-events: auto;
+}
+.finale::before { display: none; }
+.finale a { color: var(--ink); }
+
+/* The completion stamp */
+.stamp {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  padding: 8px 14px;
+  border: 3px solid #c0392b;
+  border-radius: 6px;
+  color: #c0392b;
+  font-family: var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.62rem;
+  line-height: 1.3;
+  transform: rotate(-12deg);
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+  pointer-events: none;
+}
+.stamp strong { font-size: 1.3rem; letter-spacing: 0.12em; }
+.stamp-in { animation: thump 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+@keyframes thump {
+  from { transform: rotate(-12deg) scale(2.4); opacity: 0; }
+  to { transform: rotate(-12deg) scale(1); opacity: 0.88; }
 }
 
 @media (min-width: 1360px) {
@@ -248,13 +306,75 @@ h3 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--text); }
 
 /* ───────── Phone ───────── */
 @media (max-width: 640px) {
-  :host { padding: 0 0 64px; }
-  .toolbar { flex-wrap: wrap; gap: 8px; padding: 10px 12px; margin-bottom: 12px; background: var(--desk); box-shadow: 0 6px 14px -10px rgba(60, 45, 20, 0.4); }
-  .tb-progress { margin-left: 0; order: 3; width: 100%; }
+  :host { padding: 0 0 calc(84px + env(safe-area-inset-bottom)); }
+
+  /* Toolbar becomes a bottom bar within thumb reach */
+  .toolbar {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 0 10px calc(8px + env(safe-area-inset-bottom));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    background: rgba(253, 252, 248, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(52, 64, 90, 0.12);
+    box-shadow: 0 -8px 24px -14px rgba(60, 45, 20, 0.35);
+  }
   .tb-name { display: none; }
-  .tb-actions { width: 100%; }
-  .tb-btn { flex: 1; text-align: center; padding: 8px 6px; }
-  .paper { padding: 32px 20px 36px; border-radius: 0; }
+  .tb-progress { margin: 0; gap: 8px; font-size: 0.64rem; }
+  .tb-bar { flex: 1; height: 3px; border-radius: 0; }
+  .tb-progress { order: -1; padding-top: 0; position: relative; }
+  .tb-progress .tb-bar { position: absolute; top: 0; left: -10px; right: -10px; width: auto; }
+  .tb-count { margin: 8px auto 0; }
+  .tb-actions { gap: 8px; }
+  .tb-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-height: 48px;
+    justify-content: center;
+    padding: 6px 4px;
+    font-size: 0.66rem;
+    border-radius: 10px;
+  }
+  .tb-btn .ico { margin: 0; font-size: 1.05rem; line-height: 1; }
+  .long { display: none; }
+  .short { display: inline; }
+
+  .paper { padding: 32px 20px 36px; border-radius: 0; box-shadow: none; animation-duration: 0.6s; }
+
+  /* Skills become chunky, tappable chips */
+  .sg-items { gap: 8px; }
+  .sg-items li:not(:last-child)::after { content: none; }
+  .sg-items li > .plain,
+  .sg-items li > .ref {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+  }
+  .sg-items li > .plain { border: 1px solid rgba(52, 64, 90, 0.14); color: var(--muted); }
+  .sg-items li > .ref { border: 1.5px dashed var(--ink); color: var(--ink); background: rgba(35, 70, 168, 0.04); }
+  .sg-items li > .ref .ink { text-decoration: none; }
+  .sg-items li > .ref.on { border-style: solid; background: var(--marker); color: var(--navy); }
+  .sg-items li > .ref.on .ink { background: none; }
+
+  /* Bigger, comfier tap area on resume lines */
+  .ref-block { padding: 2px 0; }
+  .bullets { padding-left: 18px; }
+  .bullets li + li { margin-top: 10px; }
+
+  .stamp { top: 18px; right: 14px; transform: rotate(-12deg) scale(0.8); }
   .head { flex-direction: column; align-items: flex-start; gap: 18px; }
   .photo { width: 96px; height: 96px; }
   .title { letter-spacing: 0.22em; font-size: 0.85rem; }
@@ -269,6 +389,7 @@ h3 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--text); }
   .toolbar,
   .note,
   .ps,
+  .stamp,
   app-fold { display: none !important; }
   .paper { max-width: none; padding: 0; box-shadow: none; animation: none; }
   .ink { text-decoration: none; background: none !important; }
