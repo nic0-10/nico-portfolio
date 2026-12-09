@@ -14,7 +14,8 @@ const INFO: Record<System, Info> = {
   workpass: {
     name: 'WorkPASS',
     what: 'Baguio City’s online work permit application. Applicants file once; the offices involved review it in parallel; the permit comes back as a digital pass with a QR code to hand to the employer.',
-    // The address from the 2025 launch news now shows the city's "Page Not Found"; add the current one when known.
+    // Real address: https://workpass.baguio.gov.ph/login — down (404) as of Dec 2026, so not linked.
+    // When it's back up, put it here and add `live` to WorkPASS in data/resume.ts.
     url: '',
     offices: ['City Mayor’s Office', 'Public Employment Service Office', 'City Health Services Office', 'Baguio City Police Office'],
     flow: ['Apply online', 'Offices review in parallel', 'Digital permit + QR'],
