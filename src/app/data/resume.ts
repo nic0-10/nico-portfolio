@@ -39,7 +39,7 @@ export const PROOF_TITLES: Record<ProofId, string> = {
 
 export const PROFILE = {
   name: 'Nico Remiendo',
-  title: 'Software Developer',
+  title: 'Junior Software Engineer',
   photo: '/nico.png',
   location: 'Baguio City, Philippines',
   email: 'nicoremiendo01@gmail.com',
