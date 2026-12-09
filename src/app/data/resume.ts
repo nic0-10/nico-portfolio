@@ -118,10 +118,10 @@ export interface Job {
 
 export const EXPERIENCE: Job[] = [
   {
-    role: 'Front-End Developer',
-    company: 'Altatech Solutions Inc.',
-    period: 'Oct 2023 – July 2024',
-    note: 'city systems real people use every day — workers, builders and tourists',
+    role: 'Junior Software Engineer',
+    company: 'City Government of Baguio',
+    period: 'July 2024 – Present',
+    note: 'where I am now — city systems real people use every day',
     bullets: [
       {
         text: 'Team developer on WorkPASS, Baguio City’s online work permit system that connects the Mayor’s Office, PESO, City Health and the City Police for one-stop applications.',
@@ -135,6 +135,14 @@ export const EXPERIENCE: Job[] = [
         text: 'Focused on the front end and on securing backend API endpoints, working closely with the rest of the development team.',
         proof: 'endpoint-security',
       },
+    ],
+  },
+  {
+    role: 'Front-End Developer',
+    company: 'Altatech Solutions Inc.',
+    period: 'Oct 2023 – July 2024',
+    note: 'real tourists used this',
+    bullets: [
       {
         text: 'Helped in the development of new features and maintenance of Baguio VISITA, a tourist registration and monitoring platform built with the Department of Tourism and the Tourism Promotions Board.',
         proof: 'visita',
@@ -177,8 +185,8 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     name: 'WorkPASS',
-    kind: 'Baguio City · online work permits',
-    years: 'Team project',
+    kind: 'City Government of Baguio · online work permits',
+    years: '2024 – Present',
     summary:
       'One-stop online work permit application for Baguio City. Applicants file once and the Mayor’s Office, PESO, City Health and the City Police process it in parallel; the permit comes back as a digital pass with a QR code.',
     stack: ['Front-end', 'Backend endpoint security', 'Government system'],
@@ -187,8 +195,8 @@ export const PROJECTS: Project[] = [
   },
   {
     name: 'BuildPASS',
-    kind: 'Baguio City · online building permits',
-    years: 'Team project',
+    kind: 'City Government of Baguio · online building permits',
+    years: '2024 – Present',
     summary:
       'Online building permit application for Baguio City: one place to submit requirements to every office involved, with real-time tracking and messaging between evaluators and applicants.',
     stack: ['Front-end', 'Backend endpoint security', 'Government system'],
