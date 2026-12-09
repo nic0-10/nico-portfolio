@@ -1,11 +1,16 @@
 <!-- Toolbar: top bar on desktop, thumb-reach bottom bar on phones (hidden when printing) -->
 <nav class="toolbar" aria-label="Resume tools">
-  <span class="tb-name">{{ p.name }} <span class="tb-dim">· resume</span></span>
+  <span class="tb-name">{{ p.name }} <span class="tb-dim">· {{ tailor.company() ? 'resume for ' + tailor.company() : 'resume' }}</span></span>
   <span class="tb-progress" [attr.aria-label]="seen().size + ' of ' + total + ' proofs opened'">
     <span class="tb-bar"><span [style.width.%]="(seen().size / total) * 100"></span></span>
     <span class="tb-count">{{ seen().size }}/{{ total }} <span class="long">proofs opened</span></span>
   </span>
   <span class="tb-actions">
+    <button type="button" class="tb-btn" (click)="turnTo(page() === 1 ? 2 : 1)">
+      <span class="ico" aria-hidden="true">{{ page() === 1 ? '❐' : '↩' }}</span>
+      <span class="long">{{ page() === 1 ? 'Projects' : 'Back to resume' }}</span>
+      <span class="short">{{ page() === 1 ? 'Projects' : 'Resume' }}</span>
+    </button>
     <button type="button" class="tb-btn" (click)="state.setAnnotated(!state.annotated())" [attr.aria-pressed]="state.annotated()">
       <span class="ico" aria-hidden="true">✎</span>
       <span class="long">{{ state.annotated() ? 'Hide my notes' : 'Show my notes' }}</span>
@@ -20,7 +25,15 @@
   </span>
 </nav>
 
-<article class="paper" [attr.aria-label]="'Resume of ' + p.name">
+<div class="sheets" [class.turned]="turned()">
+<article
+  class="paper page-1"
+  [class.front]="page() === 1"
+  [class.behind]="page() !== 1"
+  [attr.aria-hidden]="page() !== 1"
+  [attr.inert]="page() !== 1 ? '' : null"
+  [attr.aria-label]="'Resume of ' + p.name"
+>
   @if (complete()) {
     <div class="stamp" role="status" animate.enter="stamp-in">
       <span>All claims</span>
@@ -33,10 +46,10 @@
   <header class="head sec">
     <img class="photo" [src]="p.photo" alt="Portrait of {{ p.name }}" width="132" height="132" />
     <div class="head-text">
-      <h1>{{ p.name }}</h1>
+      <h1 id="page-1-title" tabindex="-1">{{ p.name }}</h1>
       <p class="title">{{ p.title }}</p>
     </div>
-    <p class="note note-right note-header" appReveal>{{ notes.header }}</p>
+    <p class="note note-right note-header" [class.note-tailored]="tailor.active()" appReveal>{{ tailor.greeting() ?? notes.header }}</p>
   </header>
 
   <!-- Contact bar -->
@@ -59,7 +72,7 @@
     <h2><span>Profile Info</span></h2>
     <p class="summary">
       {{ p.summary.before }}
-      <button type="button" class="ref" [class.on]="state.isOpen('angular')" [class.hint]="seen().size === 0" [attr.aria-expanded]="state.isOpen('angular')" aria-controls="fold-angular" (click)="toggle('angular')"><span class="ink">{{ p.summary.link }}</span></button>{{ p.summary.after }}
+      <button type="button" class="ref" [class.on]="state.isOpen('angular')" [class.focus]="tailor.has('angular')" [class.hint]="seen().size === 0" [attr.aria-expanded]="state.isOpen('angular')" aria-controls="fold-angular" (click)="toggle('angular')"><span class="ink">{{ p.summary.link }}</span></button>{{ p.summary.after }}
     </p>
     @if (state.isOpen('angular')) {
       <app-fold id="angular" animate.enter="unfold" animate.leave="refold" />
@@ -83,7 +96,7 @@
           @for (b of job.bullets; track $index) {
             <li>
               @if (b.proof; as id) {
-                <button type="button" class="ref ref-block" [class.on]="state.isOpen(id)" [attr.aria-expanded]="state.isOpen(id)" [attr.aria-controls]="'fold-' + id" (click)="toggle(id)"><span class="ink">{{ b.text }}</span></button>
+                <button type="button" class="ref ref-block" [class.on]="state.isOpen(id)" [class.focus]="tailor.has(id)" [attr.aria-expanded]="state.isOpen(id)" [attr.aria-controls]="'fold-' + id" (click)="toggle(id)"><span class="ink">{{ b.text }}</span></button>
                 @if (state.isOpen(id)) {
                   <app-fold [id]="id" animate.enter="unfold" animate.leave="refold" />
                 }
@@ -108,7 +121,7 @@
           @for (s of g.items; track s.text) {
             <li [class.has-proof]="!!s.proof">
               @if (s.proof; as id) {
-                <button type="button" class="ref" [class.on]="state.isOpen(id)" [attr.aria-expanded]="state.isOpen(id)" [attr.aria-controls]="'fold-' + id" (click)="toggle(id)"><span class="ink">{{ s.text }}</span></button>
+                <button type="button" class="ref" [class.on]="state.isOpen(id)" [class.focus]="tailor.has(id)" [attr.aria-expanded]="state.isOpen(id)" [attr.aria-controls]="'fold-' + id" (click)="toggle(id)"><span class="ink">{{ s.text }}</span></button>
               } @else {
                 <span class="plain">{{ s.text }}</span>
               }
@@ -150,4 +163,62 @@
       <a [href]="p.source" target="_blank" rel="noopener">Read the source ↗</a>
     </p>
   </footer>
+
+  <app-page-corner [label]="notes.page2 + ' →'" (turn)="turnTo(2)" />
 </article>
+
+<!-- Page 2 — stapled behind page 1 -->
+<article
+  class="paper page-2"
+  [class.front]="page() === 2"
+  [class.behind]="page() !== 2"
+  [attr.aria-hidden]="page() !== 2"
+  [attr.inert]="page() !== 2 ? '' : null"
+  aria-label="Projects"
+>
+  <span class="staple" aria-hidden="true"></span>
+  <header class="p2-head sec">
+    <span class="p2-name">{{ p.name }}</span>
+    <span class="p2-num">page 2 of 2</span>
+  </header>
+
+  <section class="sec">
+    <h2 id="page-2-title" tabindex="-1"><span>Projects</span></h2>
+    <div class="projects">
+      @for (pr of projects; track pr.name) {
+        <article class="project">
+          <div class="job-head">
+            <div>
+              <h3>{{ pr.name }}</h3>
+              <p class="company">{{ pr.kind }}</p>
+            </div>
+            <p class="period">{{ pr.years }}</p>
+          </div>
+          <p class="pr-summary">{{ pr.summary }}</p>
+          <ul class="pr-stack" aria-label="Stack">
+            @for (s of pr.stack; track s) {
+              <li>{{ s }}</li>
+            }
+          </ul>
+          <div class="pr-links">
+            @if (pr.proof; as id) {
+              <button type="button" class="pr-link" (click)="showProof(id)">See the proof on page 1 ↩</button>
+            }
+            @if (pr.live) {
+              <a class="pr-link" [href]="pr.live" target="_blank" rel="noopener">Live ↗</a>
+            }
+            @if (pr.source) {
+              <a class="pr-link" [href]="pr.source" target="_blank" rel="noopener">Source ↗</a>
+            }
+          </div>
+        </article>
+      }
+      <div class="project empty" aria-hidden="true">
+        <span>{{ notes.projects }}</span>
+      </div>
+    </div>
+  </section>
+
+  <app-page-corner [label]="'← ' + notes.page2Back" (turn)="turnTo(1)" />
+</article>
+</div>

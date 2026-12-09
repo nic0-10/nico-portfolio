@@ -140,6 +140,58 @@ export const EXPERIENCE: Job[] = [
   },
 ];
 
+/**
+ * Tailored links — send a different link with each application:
+ *   https://nico-portfolio-iota.vercel.app/?for=Acme
+ *   https://nico-portfolio-iota.vercel.app/?for=Acme%20Corp&focus=reactive-forms,rxjs,visita
+ * `for` greets the company by name; `focus` pre-highlights those lines (any ProofId).
+ * Without `focus`, these defaults are highlighted:
+ */
+export const DEFAULT_FOCUS: ProofId[] = ['angular', 'reactive-forms', 'rxjs', 'visita'];
+
+export interface Project {
+  name: string;
+  kind: string;
+  years: string;
+  summary: string;
+  stack: string[];
+  /** Open this proof on page 1 */
+  proof?: ProofId;
+  live?: string;
+  source?: string;
+}
+
+export const PROJECTS: Project[] = [
+  {
+    name: 'The Annotated Resume',
+    kind: 'Personal project',
+    years: '2026',
+    summary:
+      'This site. My resume as a web page where every claim unfolds into a live demo, with my own notes in the margins. Prints back to a clean PDF.',
+    stack: ['Angular 22', 'Signals', '@defer', 'RxJS', 'Reactive Forms', 'Tailwind CSS', 'Vercel'],
+    live: 'https://nico-portfolio-iota.vercel.app',
+    source: 'https://github.com/nic0-10/nico-portfolio',
+  },
+  {
+    name: 'Baguio VISITA',
+    kind: 'Altatech Solutions Inc.',
+    years: '2023 – 2024',
+    summary:
+      'Web platform for tourist registration and monitoring in Baguio City, built with the Department of Tourism and the Tourism Promotions Board. I built new features and maintained it.',
+    stack: ['Front-end', 'Government partners', 'Feature development', 'Maintenance'],
+    proof: 'visita',
+  },
+  {
+    name: 'Human Resource Information System',
+    kind: 'GoodTaste-Otek',
+    years: '2023',
+    summary:
+      'In-house HR system for the company: built it in PHP, optimized its database queries, tested it for production, and trained the HR staff who used it.',
+    stack: ['PHP', 'SQL', 'Testing', 'Documentation', 'Training'],
+    proof: 'hris',
+  },
+];
+
 /** Handwritten margin notes, in my own voice. */
 export const NOTES = {
   header: 'hi! this is my actual resume. the underlined bits open up — go on, poke one →',
@@ -148,4 +200,9 @@ export const NOTES = {
   skills: 'these aren’t just words. click one and it proves itself',
   contact: 'fastest way to reach me',
   ps: 'P.S. this page is the project.',
+  page2: 'page 2 — projects',
+  page2Back: 'back to page 1',
+  projects: 'room for more — the next one goes right here',
+  /** {company} is replaced with the name from ?for= */
+  tailored: 'hi {company} team! I made this copy for you — the lines I highlighted are the ones I think matter most for your role.',
 };
